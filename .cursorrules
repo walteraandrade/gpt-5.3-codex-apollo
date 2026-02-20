@@ -1,0 +1,49 @@
+# Apollo Cursor Rules
+
+## Scope
+- Applies to entire repository.
+
+## First reads (in order)
+1. `AGENTS.md`
+2. `README.md`
+3. target package file(s) + test file(s)
+4. relevant skill under `.agents/skills/`
+
+## Architecture rules
+- Keep package boundaries strict:
+  - `internal/models`: types/constants only
+  - `internal/storage`: DB schema and queries only
+  - `internal/ingest`: git extraction/parsing only
+  - `internal/notifier`: notify transport only
+  - `internal/watcher`: fs watch/debounce only
+  - `internal/tui`: rendering/input/state only
+  - `cmd/apollo`: orchestration only
+- No hidden cross-layer coupling.
+
+## Behavior rules
+- Preserve status vocabulary exactly: `unreviewed`, `reviewed`, `ignored`.
+- Keep app local-first and offline-capable.
+- Keep SQLite as persistent source of truth.
+- Preserve desktop-notify then terminal-fallback behavior.
+
+## Testing rules
+- Prefer TDD for behavior changes.
+- Add/adjust tests in same package as change.
+- Run at least:
+  - package tests for touched code
+  - `make test`
+- Also run `make test-integration` when change spans ingest/storage/notifier/tui flow.
+
+## Editing rules
+- Keep changes small and package-local when possible.
+- Do not rename/move major packages without explicit request.
+- Do not introduce new runtime dependencies unless required by a clear feature.
+- Update docs (`README.md` and/or `AGENTS.md`) if behavior or architecture changes.
+
+## Agent navigation
+- Go core work: `.agents/skills/golang-pro/SKILL.md`
+- Go tests: `.agents/skills/golang-testing/SKILL.md`
+- TDD process: `.agents/skills/test-driven-development/SKILL.md`
+- Bubble Tea UI: `.agents/skills/bubbletea/SKILL.md`
+- Terminal UX patterns: `.agents/skills/terminal-ui/SKILL.md`
+- Isolated workspace: `.agents/skills/using-git-worktrees/SKILL.md`

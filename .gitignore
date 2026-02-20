@@ -1,0 +1,10 @@
+.apollo.db
+.apollo.db-shm
+.apollo.db-wal
+
+bin/
+apollo
+coverage.out
+
+.cursor/
+.claude/
